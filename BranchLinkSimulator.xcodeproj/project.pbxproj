@@ -422,7 +422,7 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/BranchMetrics/ios-branch-deep-linking-attribution";
 			requirement = {
-				branch = master;
+				branch = "4.0.0-beta.4";
 				kind = branch;
 			};
 		};

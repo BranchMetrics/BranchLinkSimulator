@@ -26,12 +26,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         
         let config = loadConfigOrDefault()
-        Branch.setAPIUrl(config.apiUrl)
-        Branch.setBranchKey(config.branchKey)
-        
         Branch.enableLogging(at: .verbose) { msg, logLevel, err, request, response in
             self.store.processLog(request, response)
         }
+
+        let branchConfig = BranchConfiguration(key: config.branchKey)
+        branchConfig.apiUrl = config.apiUrl
+        Branch.initialize(branchConfig)
 
         // Retrieve or create the bls_session_id
         let blsSessionId: String
@@ -44,9 +45,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         }
         
         // Set the bls_session_id in Branch request metadata
-        Branch.getInstance().setRequestMetadataKey("bls_session_id", value: blsSessionId)
+        Branch.sharedInstance()?.setRequestMetadataKey("bls_session_id", value: blsSessionId)
 
-        Branch.getInstance().initSession(launchOptions: launchOptions) { (params, error) in
+        Branch.sharedInstance()?.requestDeepLinkData(launchOptions: launchOptions) { (params, error) in
             print(params as? [String: AnyObject] ?? {})
             if let error = error {
                 var message = "Failed to initialize Branch SDK: \(error.localizedDescription)."
