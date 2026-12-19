@@ -32,6 +32,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
         let branchConfig = BranchConfiguration(key: config.branchKey)
         branchConfig.apiUrl = config.apiUrl
+        L1Hooks.configure(branchConfig)
         Branch.initialize(branchConfig)
 
         // Retrieve or create the bls_session_id
