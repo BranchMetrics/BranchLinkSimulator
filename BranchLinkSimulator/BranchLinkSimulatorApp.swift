@@ -18,7 +18,7 @@ struct BranchLinkSimulatorApp: App {
                 .environmentObject(appDelegate.deepLinkViewModel)
                 .environmentObject(appDelegate.store)
                 .onOpenURL(perform: { url in
-                    Branch.getInstance().handleDeepLink(url)
+                    Branch.sharedInstance()?.requestDeepLinkData(openURL: url)
                 })
         }
     }

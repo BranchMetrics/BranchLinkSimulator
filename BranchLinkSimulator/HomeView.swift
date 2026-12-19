@@ -191,12 +191,14 @@ struct HomeView: View {
     
     func saveSettings() {
         print("Setting API URL to  \(branchAPIURL)")
-        Branch.setAPIUrl(branchAPIURL)
+        let branchConfig = BranchConfiguration(key: loadConfigOrDefault().branchKey)
+        branchConfig.apiUrl = branchAPIURL
+        Branch.update(branchConfig)
                 
         UserDefaults.standard.set(eventAlias, forKey: "customerEventAlias")
         UserDefaults.standard.set(sessionID, forKey: "blsSessionId")
         
-        Branch.getInstance().setRequestMetadataKey("bls_session_id", value: sessionID)
+        Branch.sharedInstance()?.setRequestMetadataKey("bls_session_id", value: sessionID)
         
         self.showToast(message: "Saved Settings!")
      }
